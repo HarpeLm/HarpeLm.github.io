@@ -1,0 +1,8 @@
+title: HarpeLm
+description: Image codecs in safe Rust.
+theme: minima
+github_username: HarpeLm
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false

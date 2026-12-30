@@ -8,7 +8,7 @@ permalink: /heifer-safe-rust-heic-av1/
 {% raw %}
 *How heifer decodes iPhone photos faster and with more accurate colours than the other HEIC decoders, and how its AV1 decoder caught up with dav1d's hand-written NEON on one thread, without a single `unsafe` block or intrinsic.*
 
-I wrote [heifer](https://github.com/HarpeLm/Heifer), so read the comparisons with that in mind. Every number comes from scripts in the repository ([`benchmarks/run.py`](https://github.com/HarpeLm/Heifer/blob/main/benchmarks/run.py) and the A/B harness described in section 2). Unless I say otherwise, they ran on an Apple M5 (4 performance and 6 efficiency cores, aarch64) in December 2026. The code excerpts are taken from the repository, sometimes shortened.
+I wrote [heifer](https://github.com/memsafe-codecs/Heifer), so read the comparisons with that in mind. Every number comes from scripts in the repository ([`benchmarks/run.py`](https://github.com/memsafe-codecs/Heifer/blob/main/benchmarks/run.py) and the A/B harness described in section 2). Unless I say otherwise, they ran on an Apple M5 (4 performance and 6 efficiency cores, aarch64) in December 2026. The code excerpts are taken from the repository, sometimes shortened.
 
 ## 1. Constraints
 
@@ -361,6 +361,6 @@ What made the difference, in order of how much it mattered:
 3. **Vector code without intrinsics.** Lane arrays, mask-based decisions, `zip` transposes and narrow integer types let LLVM produce code that runs level with hand-written NEON on one thread.
 4. **Measurement discipline.** A bit-exact gate, interleaved A/B with a known noise floor, cycles instead of instructions, and ablation instead of profiles. Without these, half of the changes above would have been kept for the wrong reason, and half of the negative results would have shipped.
 
-The code, the benchmark scripts and the raw results are on [GitHub](https://github.com/HarpeLm/Heifer). If your measurements disagree with mine, I'd like to hear about it.
+The code, the benchmark scripts and the raw results are on [GitHub](https://github.com/memsafe-codecs/Heifer). If your measurements disagree with mine, I'd like to hear about it.
 
 {% endraw %}
